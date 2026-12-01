@@ -51,11 +51,11 @@ jobs:
             docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Build
-        run: docker build -t "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" app/${{ matrix.service }}
+        run: docker build -t "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" -t "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:latest" app/${{ matrix.service }}
 
       - name: Push
-        run: docker push "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG"
-  
-
+        run: |
+          docker push "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG"
+          docker push "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:latest"
 
   
