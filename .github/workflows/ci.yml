@@ -5,6 +5,7 @@ name: ShopList CI
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:         
     contents: read
@@ -57,5 +58,7 @@ jobs:
         run: |
           docker push "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG"
           docker push "ghcr.io/$OWNER/shoplist-${{ matrix.service }}:latest"
+      - name: Summary
+        run: echo "Pushed ghcr.io/$OWNER/shoplist-${{ matrix.service }}:$TAG" >> "$GITHUB_STEP_SUMMARY"
 
   
